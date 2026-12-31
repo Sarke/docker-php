@@ -22,10 +22,7 @@ RUN set -ex \
 	&& chsh -s /usr/bin/zsh \
 	&& apt-get clean && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/* /usr/share/doc/*
 
-# Don't use the URL, it will break the cache
-#ADD --chmod=0755 https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions /usr/local/bin/
-# Only copy this bin so any other changed files won't bust the cache as well
-COPY copy/base/usr/local/bin/install-php-extensions /usr/local/bin/
+COPY --from=ghcr.io/mlocati/install-php-extensions:latest /usr/bin/install-php-extensions /usr/local/bin/
 
 RUN set -ex \
 	&& IPE_GD_WITHOUTAVIF=1 \
