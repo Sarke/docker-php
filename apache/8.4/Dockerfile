@@ -30,6 +30,7 @@ COPY copy/base/usr/local/bin/install-php-extensions /usr/local/bin/
 RUN set -ex \
 	&& IPE_GD_WITHOUTAVIF=1 \
 	&& install-php-extensions \
+		apcu \
 		ast \
 		bcmath \
 		exif \
